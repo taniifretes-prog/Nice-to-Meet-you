@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Everyone · Lesson 1 — Nice to Meet You! (Vero)</title>
+<style>
+  :root{
+    --coral:#e0623a;--coral-dark:#b8461f;--teal:#1f9e8f;--gold:#f2b705;
+    --ink:#2a2b2e;--muted:#6b6f73;--bg:#fff7f0;--card:#ffffff;
+    --good:#1b8a4b;--good-bg:#e4f6ec;--bad:#c0392b;--bad-bg:#fcebef;
+    --line:#f2e2d2;--soft:#fff3e9;--shadow:0 6px 22px rgba(184,70,31,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  #progressWrap{position:sticky;top:0;z-index:50;height:7px;background:#f2ddc8}
+  #progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd98a,var(--teal));transition:width .3s}
+  header.hero{background:linear-gradient(135deg,var(--coral-dark),var(--coral));color:#fff;padding:34px 22px 28px;text-align:center}
+  header.hero .badge{display:inline-block;background:var(--gold);color:#4a2f00;font-weight:700;letter-spacing:.5px;padding:5px 14px;border-radius:20px;font-size:12.5px;margin-bottom:12px}
+  header.hero h1{margin:6px 0 6px;font-size:28px;line-height:1.25}
+  header.hero p.sub{margin:4px 0;opacity:.96;font-size:15px}
+  header.hero .meta{margin-top:12px;font-size:13.5px;opacity:.9}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:20px 0;padding:16px 18px;box-shadow:var(--shadow)}
+  nav.toc h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--coral-dark)}
+  nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:26px}
+  nav.toc a{color:var(--ink);text-decoration:none;font-size:14.5px}
+  nav.toc a:hover{color:var(--coral);text-decoration:underline}
+  @media(max-width:600px){nav.toc ol{columns:1}}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:18px 0;box-shadow:var(--shadow);overflow:hidden}
+  .sec-head{display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px 20px;background:linear-gradient(90deg,var(--soft),#fff);border-bottom:1px solid var(--line);user-select:none}
+  .sec-head .num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .sec-head h2{margin:0;font-size:18px;flex:1}
+  .sec-head .chev{transition:transform .25s;color:var(--muted);font-size:18px}
+  .sec-head.collapsed .chev{transform:rotate(-90deg)}
+  .sec-body{padding:16px 22px 22px}
+  .sec-body.hidden{display:none}
+  .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:3px 9px;border-radius:6px;margin-right:6px;vertical-align:middle}
+  .tag.gram{background:#e4ecfb;color:#1f5fa8}
+  .tag.vocab{background:#e4f6ec;color:#1b8a4b}
+  .tag.speak{background:#fdf0d8;color:#b07a1a}
+  .tag.listen{background:#e6f4f2;color:#147a6e}
+  .tag.fun{background:#fbe7ef;color:#b03a64}
+  h3.block{margin:22px 0 8px;font-size:16px;color:var(--coral-dark);border-left:4px solid var(--gold);padding-left:10px}
+  p{margin:10px 0}
+  .lead{font-size:15px;color:var(--muted)}
+  ul.clean{margin:8px 0;padding-left:22px}
+  ul.clean li{margin:7px 0}
+  .ctx{background:linear-gradient(90deg,#fff7e6,#fffdf8);border:1px solid #ffe2a8;border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .ctx b{color:#b07a1a}
+  .keybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .keybox .q-bubble,.keybox .a-bubble{display:inline-block;border:2px solid var(--teal);border-radius:14px;padding:9px 15px;font-weight:700;font-size:15px;margin:4px 8px 4px 0}
+  .keybox .a-bubble{border-color:var(--coral);color:var(--coral-dark)}
+  .keybox .note{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .listen-btn{display:inline-flex;align-items:center;gap:5px;background:var(--teal);color:#fff;border:none;border-radius:20px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;vertical-align:middle;margin-left:6px}
+  .listen-btn:hover{background:#177f72}
+  body.no-tts .listen-btn{display:none}
+  .audio-link{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+  .audio-link:hover{background:#177f72}
+  .keybox .greeting-img{display:block;max-width:280px;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line)}
+  .ex{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .ex .q{margin:13px 0;font-weight:500}
+  .ex .q:first-child{margin-top:4px}
+  .qnum{display:inline-block;font-weight:700;color:var(--coral);margin-right:6px}
+  input.gap{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:14.5px;min-width:90px;font-family:inherit}
+  input.gap:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(224,98,58,.15)}
+  input.gap.ok{border-color:var(--good);background:var(--good-bg)}
+  input.gap.no{border-color:var(--bad);background:var(--bad-bg)}
+  select.drop{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;font-family:inherit;background:#fff}
+  .btn{display:inline-block;background:var(--coral);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;margin-top:10px}
+  .btn:hover{background:var(--coral-dark)}
+  .btn.ghost{background:#fff;color:var(--coral);border:1.5px solid var(--coral)}
+  .btn.ghost:hover{background:#fff3ec}
+  .btn.small{padding:5px 12px;font-size:13px}
+  .answer{display:none;margin-top:10px;background:var(--good-bg);border:1px solid #bfe6cd;border-radius:10px;padding:11px 14px;font-size:14px}
+  .answer.show{display:block}
+  .answer b{color:var(--good)}
+  .writebox{margin:10px 0}
+  .writebox label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:5px}
+  textarea.write,input.textline{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14.5px;resize:vertical;background:#fffdfb}
+  textarea.write{min-height:54px}
+  textarea.write:focus,input.textline:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,163,46,.22)}
+  .between{background:#fff3ec;border:1px solid #f6d9c6;border-radius:14px;padding:12px 16px;margin:14px 0}
+  .between .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--coral-dark)}
+  .preview-box{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:14px 16px;font-size:18px;font-weight:700;color:var(--coral-dark);margin:10px 0;min-height:24px}
+  .builder-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+  .builder-row select,.builder-row input{padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px;font-family:inherit}
+  .alphabet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:12px 0}
+  .letter-btn{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s}
+  .letter-btn:hover{border-color:var(--teal);background:#e9f7f4}
+  .letter-btn .cap{font-size:19px;font-weight:700;color:var(--coral-dark)}
+  .letter-btn .hint{font-size:10px;color:var(--muted)}
+  .numbers-grid{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+  .num-chip{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13.5px;font-weight:700;color:var(--coral-dark);cursor:pointer}
+  .num-chip:hover{border-color:var(--teal);background:#e9f7f4}
+  .chip-card{background:#fff3ec;border:1px solid #f6d9c6;border-radius:14px;padding:8px 14px;cursor:pointer;transition:.15s;max-width:220px}
+  .chip-card:hover{background:#ffe7d8;border-color:var(--coral)}
+  .chip-card.open{background:#fff;border-color:var(--teal);box-shadow:var(--shadow)}
+  .chip-card .term{color:var(--coral-dark);font-weight:700;font-size:14px}
+  .chip-card .hint{font-size:11px;color:var(--muted);margin-top:2px}
+  .chip-card .detail{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #f6d9c6;font-size:14px;color:var(--ink);font-weight:700}
+  .chip-card.open .detail{display:block}
+  .chips-grid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .nat-chart{border:2px solid #2f8fd1;border-radius:12px;overflow:hidden;background:#fff;max-width:300px;margin:14px auto;box-shadow:var(--shadow)}
+  .nat-chart-header{background:#2f8fd1;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.6px;padding:8px 14px;text-transform:uppercase}
+  .nat-chart-body{padding:10px 18px 14px}
+  .nat-row{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0;font-size:14px}
+  .nat-row .country{flex:1;text-align:right;font-weight:600;color:var(--ink)}
+  .nat-row .arrow{color:#2f8fd1;font-size:16px;flex:0 0 auto}
+  .nat-row .nat{flex:1;text-align:left;font-weight:600;color:var(--ink)}
+  .flag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:10px 0}
+  .flag-item{text-align:center}
+  .flag-item .flag{font-size:38px;display:block;margin-bottom:6px}
+  .flag-item .flag-img{display:block;width:72px;height:48px;object-fit:cover;margin:0 auto 6px;border-radius:4px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .flag-item input{width:100%;text-align:center}
+  .photo-q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .photo-q img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:2px solid var(--line);flex:0 0 auto}
+  .photo-q .pq-body{flex:1;min-width:180px}
+  .photo-q .pq-q{font-weight:700;color:var(--coral-dark);margin-bottom:6px}
+  .matchgame{position:relative;margin:10px 0 4px}
+  .matchgame svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+  .matchgame-cols{display:flex;justify-content:space-between;gap:70px}
+  .matchgame-col{display:flex;flex-direction:column;gap:10px;flex:1;position:relative;z-index:1}
+  .matchgame-item{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;cursor:pointer;font-size:14px;font-weight:600;text-align:center;transition:.15s;user-select:none}
+  .matchgame-item:hover{border-color:var(--coral);background:#fff3ec}
+  .matchgame-item.selected{border-color:var(--gold);background:#fff7e6;box-shadow:0 0 0 3px rgba(224,163,46,.25)}
+  .matchgame-item.correct{border-color:var(--good);background:var(--good-bg);color:#0e5e32;cursor:default}
+  .matchgame-item.wrong{border-color:var(--bad);background:var(--bad-bg);color:#8e2018}
+  @media(max-width:520px){.matchgame-cols{gap:26px}.matchgame-item{font-size:12.5px;padding:7px 8px}}
+  .feedline{font-size:13.5px;margin-top:8px;font-weight:600;display:none}
+  .feedline.show{display:block}
+  table.gtable{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  table.gtable td,table.gtable th{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  table.gtable th{background:#fff3ec;color:var(--coral-dark)}
+  .diagram-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--shadow);overflow-x:auto}
+  .diagram-wrap svg{display:block;margin:0 auto;min-width:620px}
+  .vid-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;margin:12px 0;border:1px solid var(--line)}
+  .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .genbox{background:#fff;border:2px dashed var(--coral);border-radius:14px;padding:16px;margin:14px 0}
+  .genbox input.blank-inline{display:inline-block;border:none;border-bottom:2px solid var(--coral);background:transparent;font-size:17px;font-weight:700;color:var(--coral-dark);text-align:center;padding:2px 4px;font-family:inherit;margin:0 2px;width:120px}
+  .genbox input.blank-inline:focus{outline:none;border-bottom-color:var(--gold)}
+  .genbox input#gen-age{width:70px}
+  .rec-status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+  .checklist label{display:block;margin:6px 0;font-size:14.5px;cursor:pointer}
+  .checklist input{margin-right:8px}
+  .genbox .out{font-size:17px;font-weight:700;color:var(--coral-dark);min-height:60px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px}
+</style>
+</head>
+<body>
+<div id="progressWrap"><div id="progressBar"></div></div>
+<header class="hero">
+  <div class="badge">📘 ENGLISH FOR EVERYONE · LESSON 1 · A1 BEGINNER</div>
+  <h1>Nice to Meet You! 👋</h1>
+  <p class="sub">Greetings, your name, your age, and where you're from</p>
+  <p class="meta">Student: Vero · First class — welcome! 🎉</p>
+</header>
+<div class="wrap">
+  <nav class="toc">
+    <h3>Lesson map</h3>
+    <ol>
+      <li><a href="#s0">Warm-up</a></li>
+      <li><a href="#s1">Greetings &amp; introducing yourself</a></li>
+      <li><a href="#s2">Spelling your name &amp; the alphabet</a></li>
+      <li><a href="#s3">Saying your age</a></li>
+      <li><a href="#s4">Countries &amp; nationalities</a></li>
+      <li><a href="#s5">Put it all together</a></li>
+      <li><a href="#s6">Homework: record yourself</a></li>
+      <li><a href="#s7">Wrap-up</a></li>
+    </ol>
+  </nav>
+  <p class="lead">Hi Vero! 👋 Welcome to your first English class. Today you'll learn how to say hello, introduce yourself, spell your name, say your age, and say where you're from. Click the 🔊 <b>Listen</b> buttons to hear the English pronunciation (using your browser's voice), and don't be afraid to speak out loud — mistakes are part of learning! Your written answers are saved automatically on this device.</p>
+
+  <!-- ===== 0 WARM UP ===== -->
+  <section class="card" id="s0">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">0</div>
+      <h2><span class="tag speak">Speaking</span>Warm-up</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <p>Before we start, let's talk a little bit (in Spanish or English — whatever feels comfortable today!):</p>
+      <ul class="clean">
+        <li>Have you studied English before? Where?</li>
+        <li>Do you already know any English words? Which ones?</li>
+        <li>What do you want to be able to say in English by the end of this course?</li>
+      </ul>
+      <div class="writebox"><label>Notes (you can write in Spanish or English):</label><textarea class="write" data-save="warm"></textarea></div>
+    </div>
+  </section>
+
+  <!-- ===== 1 GREETINGS ===== -->
+  <section class="card" id="s1">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">1</div>
+      <h2><span class="tag speak">Speaking</span>Greetings &amp; introducing yourself</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <div class="keybox">
+        <img class="greeting-img" src="https://i.postimg.cc/FzkgZYfc/Copilot-20260701-174246.png" alt="Hi! My name is Linda.">
+        <div style="text-align:center">
+          <iframe width="300" height="60" src="https://vocaroo.com/embed/1fAVNuFDawJz?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+        </div>
+        <p class="note" style="text-align:center">This is how we greet someone and say our name in English.</p>
+      </div>
+      <h3 class="block">1.1 — Build your own sentence</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 760 240" role="img" aria-label="Diagram showing how to build a greeting sentence: choose a greeting, subject, verb form, and name">
+          <defs>
+            <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+              <path d="M0,8 L4,0 L8,8 Z" fill="#6b6f73"/>
+            </marker>
+          </defs>
+          <path d="M10,20 h150 a8,8 0 0 1 8,8 v62 a8,8 0 0 1 -8,8 h-95 l-15,18 v-18 h-40 a8,8 0 0 1 -8,-8 v-62 a8,8 0 0 1 8,-8 z" fill="#fff" stroke="#c9ccd1" stroke-width="1.5"/>
+          <text x="30" y="55" font-size="15" font-style="italic" fill="#1f5fa8">Hi! My name</text>
+          <text x="30" y="76" font-size="15" font-style="italic" fill="#1f5fa8">is Linda.</text>
+          <g stroke="#a98fd1" stroke-width="1.5" fill="none">
+            <line x1="290" y1="62" x2="325" y2="62"/>
+            <line x1="430" y1="62" x2="465" y2="62"/>
+            <line x1="545" y1="62" x2="580" y2="35"/>
+            <line x1="545" y1="62" x2="580" y2="62"/>
+            <line x1="545" y1="62" x2="580" y2="88"/>
+          </g>
+          <rect x="195" y="20" width="95" height="85" rx="12" fill="#e3f4e3" stroke="#7fb37f" stroke-width="1.5"/>
+          <text x="242" y="55" font-size="15" text-anchor="middle" fill="#2a2b2e">Hi!</text>
+          <text x="242" y="78" font-size="15" text-anchor="middle" fill="#2a2b2e">Hello!</text>
+          <rect x="325" y="20" width="105" height="85" rx="12" fill="#ece4f7" stroke="#a98fd1" stroke-width="1.5"/>
+          <text x="377" y="50" font-size="14" text-anchor="middle" fill="#2a2b2e">My name</text>
+          <text x="377" y="78" font-size="15" text-anchor="middle" fill="#2a2b2e">I</text>
+          <rect x="465" y="20" width="80" height="85" rx="12" fill="#ece4f7" stroke="#a98fd1" stroke-width="1.5"/>
+          <text x="505" y="55" font-size="15" text-anchor="middle" fill="#2a2b2e">is</text>
+          <text x="505" y="78" font-size="15" text-anchor="middle" fill="#2a2b2e">am</text>
+          <rect x="580" y="10" width="165" height="105" rx="12" fill="#fdead0" stroke="#e8a94e" stroke-width="1.5"/>
+          <text x="662" y="42" font-size="15" text-anchor="middle" fill="#2a2b2e">Linda.</text>
+          <text x="662" y="65" font-size="15" text-anchor="middle" fill="#2a2b2e">Abdul.</text>
+          <text x="662" y="88" font-size="15" text-anchor="middle" fill="#2a2b2e">Paolo.</text>
+          <path d="M242,150 Q242,130 242,108" fill="none" stroke="#6b6f73" stroke-width="1.3" marker-end="url(#calloutArrow)"/>
+          <text x="242" y="168" font-size="12" text-anchor="middle" fill="#2a2b2e">Start with</text>
+          <text x="242" y="182" font-size="12" text-anchor="middle" fill="#2a2b2e">a greeting.</text>
+          <path d="M377,150 Q377,130 377,108" fill="none" stroke="#6b6f73" stroke-width="1.3" marker-end="url(#calloutArrow)"/>
+          <text x="377" y="168" font-size="12" text-anchor="middle" fill="#2a2b2e">Choose a</text>
+          <text x="377" y="182" font-size="12" text-anchor="middle" fill="#2a2b2e">subject.</text>
+          <path d="M505,150 Q505,130 505,108" fill="none" stroke="#6b6f73" stroke-width="1.3" marker-end="url(#calloutArrow)"/>
+          <text x="505" y="168" font-size="12" text-anchor="middle" fill="#2a2b2e">Choose a</text>
+          <text x="505" y="182" font-size="12" text-anchor="middle" fill="#2a2b2e">verb form.</text>
+          <path d="M662,158 Q662,138 662,118" fill="none" stroke="#6b6f73" stroke-width="1.3" marker-end="url(#calloutArrow)"/>
+          <text x="662" y="176" font-size="12" text-anchor="middle" fill="#2a2b2e">Finish with</text>
+          <text x="662" y="190" font-size="12" text-anchor="middle" fill="#2a2b2e">a name.</text>
+        </svg>
+      </div>
+      <div style="text-align:center">
+        <iframe width="300" height="60" src="https://vocaroo.com/embed/1iedb0ITC2IE?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+      </div>
+      <div class="between">
+        <div class="lbl">💬 Your turn</div>
+        <p style="margin:6px 0">Now say your <b>real</b> introduction out loud to your teacher.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 SPELLING & ALPHABET ===== -->
+  <section class="card" id="s2">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">2</div>
+      <h2><span class="tag listen">Listening &amp; speaking</span>Spelling your name &amp; the alphabet</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <h3 class="block">2.1 — Key language: spelling your name</h3>
+      <div style="margin:10px 0">
+        <iframe width="300" height="60" src="https://vocaroo.com/embed/1eoBm5CJ4qqJ?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+      </div>
+      <div class="keybox">
+        <div><span class="q-bubble">How do you spell your first name?</span><button class="listen-btn" onclick="playText('How do you spell your first name?')">🔊</button></div>
+        <div style="margin-top:6px"><span class="a-bubble">My name's Jacob, J-A-C-O-B.</span><button class="listen-btn" onclick="playText('My name is Jacob. J, A, C, O, B.')">🔊</button></div>
+      </div>
+      <div class="keybox">
+        <div><span class="q-bubble">How do you spell your last name?</span><button class="listen-btn" onclick="playText('How do you spell your last name?')">🔊</button></div>
+        <div style="margin-top:6px"><span class="a-bubble">Williams, W-I-L-L-I-A-M-S.</span><button class="listen-btn" onclick="playText('Williams. W, I, L, L, I, A, M, S.')">🔊</button></div>
+      </div>
+      <div class="keybox">
+        <div><span class="q-bubble">How do you spell your full name?</span><button class="listen-btn" onclick="playText('How do you spell your full name?')">🔊</button></div>
+        <div style="margin-top:6px"><span class="a-bubble">J-A-C-O-B W-I-L-L-I-A-M-S.</span><button class="listen-btn" onclick="playText('Jacob Williams. J, A, C, O, B, Williams, W, I, L, L, I, A, M, S.')">🔊</button></div>
+      </div>
+      <h3 class="block">2.2 — Pronunciation: the alphabet</h3>
+      <div style="margin:10px 0">
+        <iframe width="300" height="60" src="https://vocaroo.com/embed/1bHw5NGKnDfL?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+      </div>
+      <p class="lead">Click a letter to hear how it sounds in English.</p>
+      <div class="alphabet-grid" id="alphaGrid"></div>
+      <h3 class="block">2.3 — Listen to the audio as people spell their names, and write out each spelling</h3>
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/0BX8-5fSeoQ?start=251" title="People spelling their names" allowfullscreen></iframe>
+      </div>
+      <p class="lead">Listen from 4:11 to 7:17. Write out each spelling you hear (for example: J-A-C-K).</p>
+      <div class="ex">
+        <p class="q"><span class="qnum">1.</span> <input class="textline" type="text" data-save="listen-1" placeholder="Write the spelling here"></p>
+        <p class="q"><span class="qnum">2.</span> <input class="textline" type="text" data-save="listen-2" placeholder="Write the spelling here"></p>
+        <p class="q"><span class="qnum">3.</span> <input class="textline" type="text" data-save="listen-3" placeholder="Write the spelling here"></p>
+        <p class="q"><span class="qnum">4.</span> <input class="textline" type="text" data-save="listen-4" placeholder="Write the spelling here"></p>
+        <p class="q"><span class="qnum">5.</span> <input class="textline" type="text" data-save="listen-5" placeholder="Write the spelling here"></p>
+        <p class="q"><span class="qnum">6.</span> <input class="textline" type="text" data-save="listen-6" placeholder="Write the spelling here"></p>
+      </div>
+      <div class="between">
+        <div class="lbl">💬 Your turn</div>
+        <p style="margin:6px 0">Now spell your <b>first name</b> out loud to your teacher. Then try your <b>last name</b>, and finally your <b>full name</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3 AGE ===== -->
+  <section class="card" id="s3">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">3</div>
+      <h2><span class="tag gram">Grammar</span>Saying your age</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <div class="keybox">
+        <img class="greeting-img" src="https://i.postimg.cc/J4j8tKTT/Copilot-20260701-184002.png" alt="How old are you? I am 25 years old.">
+        <div style="text-align:center">
+          <iframe width="300" height="60" src="https://vocaroo.com/embed/11Mq1DwvXDIK?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+        </div>
+        <p class="note" style="text-align:center">We use the verb "to be" to talk about age. The verb changes with the subject.</p>
+      </div>
+      <h3 class="block">3.1 — How to form: saying your age</h3>
+      <table class="gtable">
+        <tr><th>Subject</th><th>"to be"</th><th>Age</th></tr>
+        <tr><td>I</td><td>am</td><td rowspan="4" style="vertical-align:middle">25 years old.</td></tr>
+        <tr><td>You</td><td>are</td></tr>
+        <tr><td>He / She / It</td><td>is</td></tr>
+        <tr><td>We / They</td><td>are</td></tr>
+      </table>
+      <p class="lead">Further examples: <i>Ruby is seven years old. Izzy and Chloe are 13. I'm 44 today. My grandma is 92 years old.</i></p>
+      <div style="margin:10px 0">
+        <iframe width="300" height="60" src="https://vocaroo.com/embed/16exz0qHGoQI?autoplay=0" frameborder="0" allow="autoplay"></iframe>
+      </div>
+      <h3 class="block">3.2 — Numbers</h3>
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/CbMdBsCFFt4?start=29" title="Numbers in English" allowfullscreen></iframe>
+      </div>
+      <p class="lead">Watch from 0:29 to 1:29. Then click a number below to hear it in English.</p>
+      <div class="numbers-grid" id="numbersGrid"></div>
+      <h3 class="block">Write the numbers as words</h3>
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/CbMdBsCFFt4?start=89" title="Numbers in English" allowfullscreen></iframe>
+      </div>
+      <p class="lead">Watch from 1:29 to 1:42. Write each number you hear as a word (for example: 7 → seven).</p>
+      <div class="ex">
+        <p class="q"><span class="qnum">1.</span> <input class="textline" type="text" data-save="numwords-1" placeholder="Write the number as a word"></p>
+        <p class="q"><span class="qnum">2.</span> <input class="textline" type="text" data-save="numwords-2" placeholder="Write the number as a word"></p>
+        <p class="q"><span class="qnum">3.</span> <input class="textline" type="text" data-save="numwords-3" placeholder="Write the number as a word"></p>
+        <p class="q"><span class="qnum">4.</span> <input class="textline" type="text" data-save="numwords-4" placeholder="Write the number as a word"></p>
+      </div>
+      <h3 class="block">3.3 — Practice: complete with am / is / are</h3>
+      <div class="ex">
+        <p class="q"><span class="qnum">1.</span> Ruby <input class="gap" data-ans="is" size="6"> seven years old.</p>
+        <p class="q"><span class="qnum">2.</span> Izzy and Chloe <input class="gap" data-ans="are" size="6"> 13.</p>
+        <p class="q"><span class="qnum">3.</span> I <input class="gap" data-ans="am" size="6"> 44 today.</p>
+        <p class="q"><span class="qnum">4.</span> My grandma <input class="gap" data-ans="is" size="6"> 92 years old.</p>
+        <p class="q"><span class="qnum">5.</span> He <input class="gap" data-ans="is" size="6"> 30 years old.</p>
+        <p class="q"><span class="qnum">6.</span> They <input class="gap" data-ans="are" size="6"> 18 years old.</p>
+        <button class="btn small" onclick="checkGaps(this)">Check ✓</button>
+        <span class="feedline"></span>
+        <button class="btn small ghost" onclick="toggleAns('age-key')">Show answer key</button>
+        <div class="answer" id="age-key"><b>Key:</b> 1) is 2) are 3) am 4) is 5) is 6) are.</div>
+      </div>
+      <div class="between">
+        <div class="lbl">💬 Your turn</div>
+        <p style="margin:6px 0">Answer out loud: "How old are you?" → "I am ___ years old."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 COUNTRIES & NATIONALITIES ===== -->
+  <section class="card" id="s4">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">4</div>
+      <h2><span class="tag vocab">Vocabulary</span>Countries &amp; nationalities</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <div class="keybox">
+        <img class="greeting-img" src="https://i.postimg.cc/XNdNyVqb/Copilot-20260701-190206.png" alt="Where are you from? I am from Spain. What nationality are you? I'm Spanish." style="max-width:400px">
+      </div>
+      <h3 class="block">4.1 — How to form</h3>
+      <table class="gtable">
+        <tr><th>I + "to be"</th><th>"from"</th><th>Country</th></tr>
+        <tr><td>I am</td><td>from</td><td>Spain.</td></tr>
+      </table>
+      <table class="gtable">
+        <tr><th>I + "to be"</th><th>Nationality (adjective)</th></tr>
+        <tr><td>I am</td><td>Spanish.</td></tr>
+      </table>
+      <h3 class="block">4.2 — Country → nationality</h3>
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/0N14q6enP5Q" title="Nationalities video 1" allowfullscreen></iframe>
+      </div>
+      <div class="vid-wrap">
+        <iframe src="https://www.youtube.com/embed/UMuPcza8y5g" title="Nationalities video 2" allowfullscreen></iframe>
+      </div>
+      <div class="nat-chart">
+        <div class="nat-chart-header">Nationalities</div>
+        <div class="nat-chart-body">
+          <div class="nat-row"><span class="country">USA</span><span class="arrow">➜</span><span class="nat">American</span></div>
+          <div class="nat-row"><span class="country">Canada</span><span class="arrow">➜</span><span class="nat">Canadian</span></div>
+          <div class="nat-row"><span class="country">Mexico</span><span class="arrow">➜</span><span class="nat">Mexican</span></div>
+          <div class="nat-row"><span class="country">Brazil</span><span class="arrow">➜</span><span class="nat">Brazilian</span></div>
+          <div class="nat-row"><span class="country">Argentina</span><span class="arrow">➜</span><span class="nat">Argentinian</span></div>
+          <div class="nat-row"><span class="country">UK</span><span class="arrow">➜</span><span class="nat">British</span></div>
+          <div class="nat-row"><span class="country">France</span><span class="arrow">➜</span><span class="nat">French</span></div>
+          <div class="nat-row"><span class="country">Russia</span><span class="arrow">➜</span><span class="nat">Russian</span></div>
+          <div class="nat-row"><span class="country">Spain</span><span class="arrow">➜</span><span class="nat">Spanish</span></div>
+          <div class="nat-row"><span class="country">Portugal</span><span class="arrow">➜</span><span class="nat">Portuguese</span></div>
+          <div class="nat-row"><span class="country">Poland</span><span class="arrow">➜</span><span class="nat">Polish</span></div>
+          <div class="nat-row"><span class="country">Greece</span><span class="arrow">➜</span><span class="nat">Greek</span></div>
+          <div class="nat-row"><span class="country">Turkey</span><span class="arrow">➜</span><span class="nat">Turkish</span></div>
+          <div class="nat-row"><span class="country">Egypt</span><span class="arrow">➜</span><span class="nat">Egyptian</span></div>
+          <div class="nat-row"><span class="country">China</span><span class="arrow">➜</span><span class="nat">Chinese</span></div>
+          <div class="nat-row"><span class="country">Japan</span><span class="arrow">➜</span><span class="nat">Japanese</span></div>
+          <div class="nat-row"><span class="country">India</span><span class="arrow">➜</span><span class="nat">Indian</span></div>
+          <div class="nat-row"><span class="country">Pakistan</span><span class="arrow">➜</span><span class="nat">Pakistani</span></div>
+          <div class="nat-row"><span class="country">Mongolia</span><span class="arrow">➜</span><span class="nat">Mongolian</span></div>
+          <div class="nat-row"><span class="country">Australia</span><span class="arrow">➜</span><span class="nat">Australian</span></div>
+          <div class="nat-row"><span class="country">Germany</span><span class="arrow">➜</span><span class="nat">German</span></div>
+          <div class="nat-row"><span class="country">Switzerland</span><span class="arrow">➜</span><span class="nat">Swiss</span></div>
+          <div class="nat-row"><span class="country">Austria</span><span class="arrow">➜</span><span class="nat">Austrian</span></div>
+        </div>
+      </div>
+      <h3 class="block">4.3 — Match each flag to its country</h3>
+      <p class="lead">Write the country in English for each flag.</p>
+      <div class="ex">
+        <div class="flag-grid">
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_the_United_States_%281912-1959%29.svg" alt="USA flag"><input class="gap" data-ans="usa|the usa|united states|the united states|america" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_Argentina.svg/1280px-Flag_of_Argentina.svg.png" alt="Argentina flag"><input class="gap" data-ans="argentina" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://cdn.britannica.com/36/4336-050-056AC114/Flag-Spain.jpg?w=1000" alt="Spain flag"><input class="gap" data-ans="spain" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/960px-Flag_of_France.svg.png" alt="France flag"><input class="gap" data-ans="france" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_Brazil_%28folding%29.gif/250px-Flag_of_Brazil_%28folding%29.gif" alt="Brazil flag"><input class="gap" data-ans="brazil" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://cdn.britannica.com/91/1791-004-DA3579A5/Flag-Japan.jpg" alt="Japan flag"><input class="gap" data-ans="japan" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg" alt="Germany flag"><input class="gap" data-ans="germany" placeholder="Country"></div>
+          <div class="flag-item"><img class="flag-img" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg" alt="UK flag"><input class="gap" data-ans="uk|the uk|united kingdom|the united kingdom|great britain" placeholder="Country"></div>
+        </div>
+        <button class="btn small" onclick="checkGaps(this)">Check ✓</button>
+        <span class="feedline"></span>
+        <button class="btn small ghost" onclick="toggleAns('flag-key')">Show answer key</button>
+        <div class="answer" id="flag-key"><b>Key:</b> USA, Argentina, Spain, France, Brazil, Japan, Germany, UK.</div>
+      </div>
+      <h3 class="block">4.4 — Match the country with its nationality 🔗</h3>
+      <p class="lead">Write the nationality for each country.</p>
+      <div class="ex">
+        <p class="q"><span class="qnum">USA</span> → <input class="gap" data-ans="American|american" size="14"></p>
+        <p class="q"><span class="qnum">Argentina</span> → <input class="gap" data-ans="Argentinian|argentinian" size="14"></p>
+        <p class="q"><span class="qnum">Spain</span> → <input class="gap" data-ans="Spanish|spanish" size="14"></p>
+        <p class="q"><span class="qnum">France</span> → <input class="gap" data-ans="French|french" size="14"></p>
+        <p class="q"><span class="qnum">Brazil</span> → <input class="gap" data-ans="Brazilian|brazilian" size="14"></p>
+        <p class="q"><span class="qnum">Japan</span> → <input class="gap" data-ans="Japanese|japanese" size="14"></p>
+        <p class="q"><span class="qnum">Germany</span> → <input class="gap" data-ans="German|german" size="14"></p>
+        <p class="q"><span class="qnum">Mexico</span> → <input class="gap" data-ans="Mexican|mexican" size="14"></p>
+        <button class="btn small" onclick="checkGaps(this)">Check ✓</button>
+        <span class="feedline"></span>
+        <button class="btn small ghost" onclick="toggleAns('nat-fill-key')">Show answer key</button>
+        <div class="answer" id="nat-fill-key"><b>Key:</b> American, Argentinian, Spanish, French, Brazilian, Japanese, German, Mexican.</div>
+      </div>
+      <h3 class="block">4.5 — Practice: answer about famous people</h3>
+      <p class="lead">Look at each picture and answer the question.</p>
+      <div class="ex">
+        <div class="photo-q">
+          <img src="https://img.dunya.com/rcman/Cw1280h720q95gc/storage/files/images/2023/03/01/mbappe-StLv_cover.jpg" alt="Kylian Mbappé">
+          <div class="pq-body">
+            <div class="pq-q">Where is he from?</div>
+            <input class="gap" data-ans="France|france|from France|from france" placeholder="Your answer">
+          </div>
+        </div>
+        <div class="photo-q">
+          <img src="https://chinalati.com/wp-content/uploads/2021/11/actores-chinos-famosos-jackie-chan.jpg" alt="Jackie Chan">
+          <div class="pq-body">
+            <div class="pq-q">What nationality is he?</div>
+            <input class="gap" data-ans="Chinese|chinese" placeholder="Your answer">
+          </div>
+        </div>
+        <div class="photo-q">
+          <img src="https://tn.com.ar/resizer/v2/jennifer-aniston-cuando-me-despierto-tomo-agua-tibia-con-limon-y-luego-me-preparo-huevos-con-pan-y-palta-con-aceite-de-oliva-foto-reuters-FCAAGSE7RJGOVCMAP3QQZGWQEM.jpg?auth=44dec343ba9789c01d8f99b9bcee536e44f3661d53568b52c678ab5f6089f38f&width=767" alt="Jennifer Aniston">
+          <div class="pq-body">
+            <div class="pq-q">Where is she from?</div>
+            <input class="gap" data-ans="the USA|the United States|United States|USA|America|the usa|the united states|united states|usa|america" placeholder="Your answer">
+          </div>
+        </div>
+        <div class="photo-q">
+          <img src="https://media.urgente24.com/p/68c573ff832dc20aa3e346e12a755d38/adjuntos/319/imagenes/003/247/0003247124/1200x675/smart/adele-las-vegas-residency-2022-billboard-espanol-1548jpg.jpg" alt="Adele">
+          <div class="pq-body">
+            <div class="pq-q">What nationality is she?</div>
+            <input class="gap" data-ans="British|british|English|english" placeholder="Your answer">
+          </div>
+        </div>
+        <button class="btn small" onclick="checkGaps(this)">Check ✓</button>
+        <span class="feedline"></span>
+        <button class="btn small ghost" onclick="toggleAns('famous-key')">Show answer key</button>
+        <div class="answer" id="famous-key"><b>Key:</b> 1) France 2) Chinese 3) the USA 4) British.</div>
+      </div>
+      <div class="between">
+        <div class="lbl">💬 Your turn</div>
+        <p style="margin:6px 0">Answer out loud: "Where are you from?" and "What nationality are you?" — talk about yourself!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5 PUT IT ALL TOGETHER ===== -->
+  <section class="card" id="s5">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">5</div>
+      <h2><span class="tag speak">Speaking</span>Put it all together — your introduction</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <p class="lead">Complete the blanks with your real information. Then press Listen to hear your introduction, and say it out loud!</p>
+      <div class="genbox">
+        <div class="out">Hi! My name is <input class="blank-inline" type="text" id="gen-name" placeholder="name"> . I am <input class="blank-inline" type="text" id="gen-age" placeholder="age"> years old. I am from <input class="blank-inline" type="text" id="gen-country" placeholder="country"> . I'm <input class="blank-inline" type="text" id="gen-nat" placeholder="nationality"> .</div>
+        <button class="listen-btn" onclick="playGenIntro()" style="margin-top:10px">🔊 Listen to my introduction</button>
+      </div>
+      <div class="between">
+        <div class="lbl">🎤 Final speaking task</div>
+        <p style="margin:6px 0">Now say your <b>full introduction</b> out loud to your teacher — try it without looking at the screen!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6 HOMEWORK ===== -->
+  <section class="card" id="s6">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">6</div>
+      <h2><span class="tag speak">Homework</span>Record yourself</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <p class="lead">Practice at home! Record your introduction, then listen to yourself and check how you did.</p>
+      <div class="ex">
+        <p>1. Press <b>Record</b>. 2. Say your full introduction out loud (greeting, name, age, and where you're from). 3. Press <b>Stop</b>. 4. Press play on the audio player to listen to yourself.</p>
+        <button class="btn" id="hw-record-btn" onclick="startRecording()">🎙️ Record</button>
+        <button class="btn ghost" id="hw-stop-btn" onclick="stopRecording()" disabled>⏹ Stop</button>
+        <div class="rec-status" id="hw-status"></div>
+        <audio id="hw-audio" controls style="display:none;width:100%;margin-top:10px"></audio>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">🔒 Your recording stays only in your browser — it is never uploaded or saved anywhere else. If your browser doesn't allow microphone access, use your phone's voice recorder app instead.</p>
+      </div>
+      <h3 class="block">Self-check: listen to yourself and tick what you did</h3>
+      <div class="ex checklist">
+        <label><input type="checkbox"> I used a greeting (Hi! / Hello!)</label>
+        <label><input type="checkbox"> I said my name clearly</label>
+        <label><input type="checkbox"> I said my age with "years old"</label>
+        <label><input type="checkbox"> I said where I'm from ("I am from ...")</label>
+        <label><input type="checkbox"> I said my nationality ("I'm ...")</label>
+        <label><input type="checkbox"> I spoke slowly and clearly</label>
+      </div>
+      <div class="writebox"><label>How did it go? Write one thing you did well and one thing to practice more:</label><textarea class="write" data-save="hw-reflection"></textarea></div>
+    </div>
+  </section>
+
+  <!-- ===== 7 WRAP UP ===== -->
+  <section class="card" id="s7">
+    <div class="sec-head" onclick="toggleSec(this)">
+      <div class="num">7</div>
+      <h2><span class="tag fun">Reflection</span>Wrap-up — exit ticket 3 · 2 · 1</h2>
+      <div class="chev">▾</div>
+    </div>
+    <div class="sec-body">
+      <div class="ex">
+        <div class="writebox"><label><b>3</b> new English words or phrases from today:</label><textarea class="write" data-save="exit-3"></textarea></div>
+        <div class="writebox"><label><b>2</b> sentences about yourself (name, age, or country) in English:</label><textarea class="write" data-save="exit-2"></textarea></div>
+        <div class="writebox"><label><b>1</b> question you still have:</label><textarea class="write" data-save="exit-1"></textarea></div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn" onclick="window.print()">🖨️ Print / Save my answers as PDF</button>
+        <button class="btn ghost" onclick="clearAll()">Clear all my answers</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    English for Everyone · Lesson 1 for Vero (A1 Beginner) · Nice to Meet You 👋<br>
+    🔊 Listen buttons use your browser's built-in voice — it's a great way to practice pronunciation even without audio files.<br>
+    Your typed answers stay on this device (saved in your browser). Use Print to keep a copy.
+  </footer>
+</div>
+<script>
+// ---------- TEXT TO SPEECH ----------
+function playText(text){
+  if(!('speechSynthesis' in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+// ---------- ALPHABET (2.2) ----------
+const alphabet = [
+  ["A","ay"],["B","bee"],["C","see"],["D","dee"],["E","ee"],["F","ef"],["G","jee"],
+  ["H","aitch"],["I","eye"],["J","jay"],["K","kay"],["L","el"],["M","em"],["N","en"],
+  ["O","oh"],["P","pee"],["Q","kyoo"],["R","ar"],["S","es"],["T","tee"],["U","yoo"],
+  ["V","vee"],["W","dabl-yoo"],["X","eks"],["Y","why"],["Z","zee"]
+];
+const alphaGrid = document.getElementById('alphaGrid');
+alphabet.forEach(([letter,hint])=>{
+  const btn = document.createElement('div');
+  btn.className = 'letter-btn';
+  btn.innerHTML = `<div class="cap">${letter}</div><div class="hint">${hint}</div>`;
+  btn.onclick = ()=> playText(letter);
+  alphaGrid.appendChild(btn);
+});
+
+// ---------- NUMBERS (3.2) ----------
+const numbers = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,30,40,50,60,70,80,90,100];
+const numbersGrid = document.getElementById('numbersGrid');
+numbers.forEach(n=>{
+  const chip = document.createElement('div');
+  chip.className = 'num-chip';
+  chip.textContent = n;
+  chip.onclick = ()=> playText(String(n));
+  numbersGrid.appendChild(chip);
+});
+
+// ---------- FINAL INTRO GENERATOR (5) ----------
+function playGenIntro(){
+  const name = document.getElementById('gen-name').value.trim() || 'Vero';
+  const age = document.getElementById('gen-age').value.trim() || '25';
+  const country = document.getElementById('gen-country').value.trim() || 'Argentina';
+  const nat = document.getElementById('gen-nat').value.trim() || 'Argentinian';
+  playText(`Hi! My name is ${name}. I am ${age} years old. I am from ${country}. I'm ${nat}.`);
+}
+
+// ---------- HOMEWORK RECORDER (6) ----------
+let hwMediaRecorder = null;
+let hwAudioChunks = [];
+let hwStream = null;
+async function startRecording(){
+  const statusEl = document.getElementById('hw-status');
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    statusEl.textContent = '⚠️ Recording is not supported in this browser. Try Chrome or Edge, or use your phone\'s voice recorder app.';
+    return;
+  }
+  try{
+    hwStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    hwMediaRecorder = new MediaRecorder(hwStream);
+    hwAudioChunks = [];
+    hwMediaRecorder.ondataavailable = e => hwAudioChunks.push(e.data);
+    hwMediaRecorder.onstop = () => {
+      const blob = new Blob(hwAudioChunks, {type:'audio/webm'});
+      const url = URL.createObjectURL(blob);
+      const audioEl = document.getElementById('hw-audio');
+      audioEl.src = url;
+      audioEl.style.display = 'block';
+      hwStream.getTracks().forEach(t=>t.stop());
+    };
+    hwMediaRecorder.start();
+    document.getElementById('hw-record-btn').disabled = true;
+    document.getElementById('hw-stop-btn').disabled = false;
+    statusEl.textContent = '🔴 Recording... speak now!';
+  }catch(err){
+    statusEl.textContent = '⚠️ Microphone access was not allowed, or is not available for this file. Try opening the page online, or use your phone\'s voice recorder app instead.';
+  }
+}
+function stopRecording(){
+  if(hwMediaRecorder && hwMediaRecorder.state !== 'inactive'){
+    hwMediaRecorder.stop();
+  }
+  document.getElementById('hw-record-btn').disabled = false;
+  document.getElementById('hw-stop-btn').disabled = true;
+  document.getElementById('hw-status').textContent = '✅ Done! Press play below to listen to yourself.';
+}
+
+// ---------- SECTIONS / GAPS / SAVE (shared engine) ----------
+function toggleSec(head){head.classList.toggle('collapsed');head.nextElementSibling.classList.toggle('hidden');}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,;!?]$/,'');}
+function checkGaps(btn){
+  const ex=btn.closest('.ex');const gaps=ex.querySelectorAll('input.gap');let ok=0;
+  gaps.forEach(g=>{const answers=g.dataset.ans.split('|').map(norm);const val=norm(g.value);
+    if(val&&answers.includes(val)){g.classList.add('ok');g.classList.remove('no');ok++;}
+    else{g.classList.add('no');g.classList.remove('ok');}});
+  const fl=ex.querySelector('.feedline');
+  if(fl){fl.classList.add('show');fl.style.color=ok===gaps.length?'var(--good)':'var(--bad)';
+    fl.textContent=ok+' / '+gaps.length+' correct'+(ok===gaps.length?' — well done! ✓':' — green = right, red = try again');}
+  updateProgress();
+}
+function toggleAns(id){document.getElementById(id).classList.toggle('show');}
+function saveField(e){
+  localStorage.setItem('vero1-field-'+e.target.dataset.save,e.target.value);
+  updateProgress();
+}
+function restoreAll(){
+  document.querySelectorAll('[data-save]').forEach(t=>{
+    const v=localStorage.getItem('vero1-field-'+t.dataset.save);if(v!==null)t.value=v;
+    t.addEventListener('input',saveField);
+  });
+}
+function clearAll(){
+  if(!confirm('Clear all your answers on this device?'))return;
+  Object.keys(localStorage).forEach(k=>{if(k.indexOf('vero1-')===0)localStorage.removeItem(k);});
+  document.querySelectorAll('[data-save]').forEach(t=>t.value='');
+  updateProgress();
+}
+function updateProgress(){
+  const gaps=document.querySelectorAll('input.gap').length;
+  const filledGaps=[...document.querySelectorAll('input.gap')].filter(g=>g.value.trim()).length;
+  const fields=document.querySelectorAll('[data-save]').length;
+  const filledFields=[...document.querySelectorAll('[data-save]')].filter(t=>t.value.trim()).length;
+  const total=gaps+fields;const done=filledGaps+filledFields;
+  document.getElementById('progressBar').style.width=(total?Math.round(done/total*100):0)+'%';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  if(!('speechSynthesis' in window)){ document.body.classList.add('no-tts'); }
+  restoreAll();
+  updateProgress();
+});
+</script>
+</body>
+</html>
